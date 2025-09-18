@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Perfil 5º grado – Motor DC (sin control)</title>
+  <title>Perfil 3º grado – Motor DC (sin control)</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
-    <h1>Perfil 5º grado – Motor DC</h1>
+    <h1>Perfil 3º grado – Motor DC</h1>
     <div id="connStatus" class="badge badge--disconnected">Desconectado</div>
   </header>
 
@@ -19,9 +19,7 @@
         <button id="btnConnect" class="btn">Conectar</button>
         <button id="btnDisconnect" class="btn btn--ghost" disabled>Desconectar</button>
       </div>
-      <p class="hint">
-        Requiere Chrome/Edge con Web Serial. Abre desde <code>http://localhost</code> o HTTPS.
-      </p>
+      <p class="hint">Requiere Chrome/Edge con Web Serial (HTTP local o HTTPS).</p>
     </section>
 
     <section class="card">
@@ -29,21 +27,16 @@
       <form id="paramsForm" class="grid-2">
         <label class="field">
           <span>Tiempo final TF (s)</span>
-          <!-- Rango 1–100 con resolución 0.5 s -->
           <input id="tf" type="number" step="0.5" min="1" max="100" value="10.0" />
           <small>Rango práctico: 1–100 (resolución 0.5 s). Para rúbrica: 1–4 s.</small>
         </label>
-
         <div class="row">
           <button id="btnSendParams" type="button" class="btn">Enviar TF</button>
           <button id="btnStart" type="button" class="btn btn--primary">Start</button>
           <button id="btnStop" type="button" class="btn btn--danger">Stop</button>
         </div>
       </form>
-      <p class="hint">
-        Implementación sin control (no encoder, sin PID). Se reproduce el perfil temporal quintic
-        y se mapea su velocidad a PWM. El pico ocurre en <b>t = TF/2</b>.
-      </p>
+      <p class="hint">Sin control (no encoder). Se reproduce el perfil cúbico; la velocidad máxima ocurre en <b>t = TF/2</b>.</p>
     </section>
 
     <section class="card">
@@ -54,11 +47,10 @@
         <div><span class="k">PWM</span><span id="pwmVal" class="v">—</span></div>
       </div>
 
-      <!-- Leyenda súper breve (solo lo necesario) -->
       <div class="mini-legend">
         <div class="item"><div class="label">t (s)</div><div class="sub">Tiempo desde START</div></div>
         <div class="item"><div class="label">QV (norm.)</div><div class="sub">Velocidad deseada normalizada (pico en TF/2)</div></div>
-        <div class="item"><div class="label">PWM (0–255)</div><div class="sub">Potencia aplicada al motor</div></div>
+        <div class="item"><div class="label">PWM (0–255)</div><div class="sub">Potencia aplicada</div></div>
       </div>
 
       <details class="logwrap">
@@ -67,7 +59,6 @@
       </details>
     </section>
 
-    <!-- Gráfica en tiempo real -->
     <section class="card">
       <div class="row row--space">
         <h2>Gráfica QV(t)</h2>
@@ -84,10 +75,7 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <small>© Práctica – Perfil 5º grado (sin control)</small>
-  </footer>
-
+  <footer class="footer"><small>© Práctica – Perfil 3º grado (sin control)</small></footer>
   <script src="app.js"></script>
 </body>
 </html>
