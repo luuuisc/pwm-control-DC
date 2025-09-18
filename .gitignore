@@ -1,0 +1,77 @@
+# -------------------------
+# SO / archivos temporales
+# -------------------------
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Icon?
+*.swp
+*.swo
+*.tmp
+*.bak
+
+# -------------------------
+# Entornos / variables
+# -------------------------
+.env
+.env.*
+!.env.example
+
+# -------------------------
+# Editor / IDE
+# -------------------------
+.vscode/
+.idea/
+*.code-workspace
+
+# -------------------------
+# Web: bundlers / caches
+# (útil si luego usas tooling)
+# -------------------------
+node_modules/
+dist/
+build/
+.out/
+.next/
+.vercel/
+.netlify/
+.cache/
+.parcel-cache/
+.vite/
+.svelte-kit/
+coverage/
+*.log
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# -------------------------
+# Arduino IDE / compilación
+# -------------------------
+*.ino.cpp
+*.elf
+*.eep
+*.hex
+*.bin
+*.map
+*.lst
+*.d
+*.o
+/build/
+
+# -------------------------
+# PlatformIO
+# -------------------------
+.pio/
+.piolibdeps/
+.clangd
+.ccls-cache/
+
+# -------------------------
+# Otros binarios / artefactos
+# -------------------------
+*.obj
+*.exe
+*.out
+*.a
+*.lib
